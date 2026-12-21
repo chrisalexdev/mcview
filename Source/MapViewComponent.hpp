@@ -144,8 +144,10 @@ public:
     };
     addAndMakeVisible(*fSettingsButton);
 
-    setOpaque(true);
+    // [ORIGINAL] setOpaque(true);
+    setOpaque(false);
     fGLContext.setRenderer(this);
+    fGLContext.setComponentPaintingEnabled(true);
     fGLContext.attachTo(*this);
 
     fScrollerTimer.fTimerCallback = [this](TimerInstance &timer) {
