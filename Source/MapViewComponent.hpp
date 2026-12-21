@@ -144,10 +144,8 @@ public:
     };
     addAndMakeVisible(*fSettingsButton);
 
-    // [ORIGINAL] setOpaque(true);
-    setOpaque(false);
+    setOpaque(true);
     fGLContext.setRenderer(this);
-    fGLContext.setComponentPaintingEnabled(true);
     fGLContext.attachTo(*this);
 
     fScrollerTimer.fTimerCallback = [this](TimerInstance &timer) {
@@ -301,9 +299,7 @@ public:
 
   void resized() override {
     int const width = getWidth();
-    // [ORIGINAL] fSize = juce::Point<int>(getWidth(), getHeight());
     fSize = juce::Point<int>(getWidth(), getHeight());
-    fGLContext.triggerRepaint();
 
     {
       int y = kMargin;
