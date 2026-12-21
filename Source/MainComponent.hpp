@@ -251,7 +251,8 @@ private:
     decideWidths(browserWidth, mapWidth, settingsWidth, actualBrowserWidth, actualSettingsWidth);
 
     Animate(fBrowser.get(), browserWidth - actualBrowserWidth, 0, actualBrowserWidth, height);
-    Animate(fMapViewComponent.get(), browserWidth, 0, mapWidth, height);
+    // [ORIGINAL] Animate(fMapViewComponent.get(), browserWidth, 0, mapWidth, height);
+    fMapViewComponent->setBounds(std::min(fMapViewComponent->getX(), browserWidth), 0, std::max(fMapViewComponent->getWidth(), mapWidth), height);
     Animate(fSettingsComponent.get(), width - settingsWidth, 0, actualSettingsWidth, height);
     startTimer(kAnimationDuration);
   }
