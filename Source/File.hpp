@@ -16,7 +16,9 @@ static juce::File DefaultJavaSaveDirectory() {
   return File::getSpecialLocation(File::userApplicationDataDirectory).getChildFile(".minecraft").getChildFile("saves");
 #else
   File library = File::getSpecialLocation(File::userHomeDirectory).getParentDirectory().getParentDirectory().getParentDirectory();
-  return library.getChildFile("Application Support").getChildFile("minecraft").getChildFile("saves");
+  // [ORIGINAL] File library = File::getSpecialLocation(File::userHomeDirectory).getParentDirectory().getParentDirectory().getParentDirectory();
+  // [ORIGINAL] return library.getChildFile("Application Support").getChildFile("minecraft").getChildFile("saves");
+  return File::getSpecialLocation(File::userHomeDirectory).getChildFile(".minecraft").getChildFile("saves");
 #endif
 }
 
