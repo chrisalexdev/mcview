@@ -197,7 +197,7 @@ target_link_libraries(mcview # this should make it work on windows AND linux too
     $<$<PLATFORM_ID:Linux>:atomic>
   PUBLIC
     juce::juce_recommended_config_flags
-    # [ORIGINAL] juce::juce_recommended_lto_flags
+    # [ORIGINAL] juce::juce_recommended_lto_flags 
 )
 
 target_include_directories(mcview
