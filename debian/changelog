@@ -1,0 +1,5 @@
+mcview (4.3.0-16~ppa1) noble; urgency=medium
+
+  * Unofficial Linux port of kbinani/mcview (commit a4f7493).
+
+ -- chrisalex82 <pro.chrisalex@gmail.com>  Mon, 21 Dec 2026 23:51:00 +0100

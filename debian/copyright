@@ -1,0 +1,11 @@
+Format: https://debian.org
+Upstream-Name: mcview
+Upstream-Contact: kbinani <https://github.com>
+Source: https://github.com
+
+Files: *
+Copyright: 2020-2026 kbinani
+           2026 chrisalex82
+License: GPL-3.0-only
+ On Debian/Ubuntu systems, the complete text of the GNU General Public
+ License version 3 can be found in "/usr/share/common-licenses/GPL-3".

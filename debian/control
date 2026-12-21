@@ -1,0 +1,14 @@
+Source: mcview
+Section: games
+Priority: optional
+Maintainer: chrisalex82 <pro.chrisalex@gmail.com>
+Build-Depends: debhelper-compat (= 13), cmake, ninja-build, pkg-config, file, libpng-dev, zlib1g-dev, libfreetype-dev, libfontconfig-dev, libx11-dev, libxext-dev, libxrandr-dev, libxinerama-dev, libxcursor-dev, libgl-dev, libglu1-mesa-dev, libasound2-dev, libwebkit2gtk-4.1-dev | libwebkit2gtk-4.0-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com
+
+Package: mcview
+Architecture: amd64 arm64
+Depends: ${shlibs:Depends}, ${misc:Depends}, zenity | kdialog
+Recommends: zenity | kdialog, xdg-utils
+Description: 2D map viewer for Minecraft Java and Bedrock
+ Unofficial Linux build by chrisalex82 (based on kbinani/mcview commit a4f7493).
