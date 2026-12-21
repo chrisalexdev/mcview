@@ -299,7 +299,9 @@ public:
 
   void resized() override {
     int const width = getWidth();
+    // [ORIGINAL] fSize = juce::Point<int>(getWidth(), getHeight());
     fSize = juce::Point<int>(getWidth(), getHeight());
+    fGLContext.triggerRepaint();
 
     {
       int y = kMargin;
