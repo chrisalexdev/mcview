@@ -95,8 +95,23 @@ public:
       addRootDirectory(directory, Edition::Bedrock);
       return std::nullopt;
     }
+    // [ORIGINAL] Single-world only addDirectory(directory)
     auto gd = fCustom->addDirectory(directory);
     if (!gd) {
+      bool addedAny = false;
+      for (auto const &child : directory.findChildFiles(juce::File::findDirectories, false)) {
+        if (auto cgd = fCustom->addDirectory(child); cgd) {
+          addedAny = true;
+          if (onAdd) {
+            onAdd(cgd->fDirectory);
+          }
+        }
+      }
+      if (addedAny) {
+        updatePanelSizes();
+        fTimerStarted = juce::Time::getCurrentTime();
+        startTimerHz(50);
+      }
       return std::nullopt;
     }
     updatePanelSizes();
@@ -118,7 +133,8 @@ public:
 
   void browseDefaultJavaSaves() {
     juce::String message = TRANS("Select \"saves\" directory of Minecraft Java Edition");
-    int flags = juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories;
+    // [ORIGINAL] int flags = juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories;
+    int flags = juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories | juce::FileBrowserComponent::showsHiddenFiles;
     message += "\n" + TRANS("This dialog opens the default location of the \"saves\" directory. If this directory is appropriate, press the \"Open\" button");
 #if JUCE_MAC
     flags = flags | juce::FileBrowserComponent::showsHiddenFiles;
@@ -228,8 +244,10 @@ private:
 
   void browseJavaWorld() {
     juce::String message = TRANS("Select world directory of Minecraft Java Edition");
-    int flags = juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories;
-    fFileChooser.reset(new juce::FileChooser(message));
+    // [ORIGINAL] int flags = juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories;
+    // [ORIGINAL] fFileChooser.reset(new juce::FileChooser(message));
+    int flags = juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories | juce::FileBrowserComponent::showsHiddenFiles;
+    fFileChooser.reset(new juce::FileChooser(message, juce::File::getSpecialLocation(juce::File::userHomeDirectory), "*", true));
     fFileChooser->launchAsync(flags, [this](juce::FileChooser const &chooser) {
       juce::File directory = chooser.getResult();
       if (directory == juce::File()) {
@@ -241,8 +259,10 @@ private:
 
   void browseBedrockWorld() {
     juce::String message = TRANS("Select world directory of Minecraft Bedrock Edition");
-    int flags = juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories;
-    fFileChooser.reset(new juce::FileChooser(message));
+    // [ORIGINAL] int flags = juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories;
+    // [ORIGINAL] fFileChooser.reset(new juce::FileChooser(message));
+    int flags = juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories | juce::FileBrowserComponent::showsHiddenFiles;
+    fFileChooser.reset(new juce::FileChooser(message, juce::File::getSpecialLocation(juce::File::userHomeDirectory), "*", true));
     fFileChooser->launchAsync(flags, [this](juce::FileChooser const &chooser) {
       juce::File directory = chooser.getResult();
       if (directory == juce::File()) {
