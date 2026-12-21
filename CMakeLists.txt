@@ -187,15 +187,17 @@ elseif(APPLE)
   endforeach()
 endif()
 
-target_link_libraries(mcview
+target_link_libraries(mcview # this should make it work on windows AND linux too
   PRIVATE
     mcview-binary-data
     je2be
     juce::juce_gui_extra
+    # [ORIGINAL] juce::juce_opengl (added atomic for Linux)
     juce::juce_opengl
+    $<$<PLATFORM_ID:Linux>:atomic>
   PUBLIC
     juce::juce_recommended_config_flags
-    juce::juce_recommended_lto_flags
+    # [ORIGINAL] juce::juce_recommended_lto_flags
 )
 
 target_include_directories(mcview
