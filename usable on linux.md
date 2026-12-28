@@ -1,12 +1,17 @@
 (NOTHING WAS DELETED ONLY ADDITIONS)
 # File.hpp
 l17
+```
 #elif JUCE_LINUX
+```
 l18
+```
   return File::getSpecialLocation(File::userHomeDirectory).getChildFile(".minecraft").getChildFile("saves");
+```
 
 ## Bedrock support (non native but cool) (OPTIONAL BTW)
 ### in windows here was a : 
+```
   if (users.exists() && users.isDirectory()) {
     juce::DirectoryIterator itr(users, false, "*", juce::File::findDirectories);
     juce::String userId;
@@ -41,9 +46,11 @@ l18
       return users.getChildFile(userId).getChildFile("games").getChildFile("com.mojang").getChildFile("minecraftWorlds");
     }
   }
+```
 
 ### it was moved to another fonction bc it will be reused : 
 l25
+```
 static juce::File FindBedrockUserWorldsDirectory(juce::File const &users) { // extracted helper to reuse Users/<id>/games/com.mojang lookup on both windows and linux flarial
   if (users.exists() && users.isDirectory()) {
     juce::DirectoryIterator itr(users, false, "*", juce::File::findDirectories);
@@ -81,13 +88,17 @@ static juce::File FindBedrockUserWorldsDirectory(juce::File const &users) { // e
   }
   return juce::File();
 }
+```
 
 ### then we use it in 
 l67 (six.. roku nana)
+```
   if (auto worlds = FindBedrockUserWorldsDirectory(users); worlds != juce::File()) { // REPLACED inline loop with helper call to avoid code duplication
     return worlds;
   }
+```
 l79
+```
 #elif JUCE_LINUX
   auto home = juce::File::getSpecialLocation(juce::File::userHomeDirectory); // to resolve /home/<user> once for all linux bedrock paths
   auto localShare = home.getChildFile(".local").getChildFile("share"); //to resolve ~/.local/share for native mcpelauncher and flarial (slop thuing)
@@ -105,35 +116,49 @@ l79
     return worlds;
   }
   return candidates[0];
+```
 
 ## other things
 l102
+```
 #if JUCE_WINDOWS || JUCE_LINUX //better
+```
 
 # Settings.hpp
 l213
+```
 #elif JUCE_LINUX // added so linux uses standard XDG config (~/.config/mcview) instead of macOS's Application Support thing
+```
 l214
+```
     return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).getChildFile("mcview"); // also supports ~/.var/app/<app-id>/config/mcview in Flatpak
+```
 
 # LeftPanel.hpp //optional not added
 //to make .folders visible in the file manager 
 //turns out its not needed besides in very specific cases bc JUCE actually CANNOT do that it canot force visible
 l123 (1 2 3)
+```
 #if JUCE_MAC || JUCE_LINUX
+```
 l232
+```
 #if JUCE_LINUX
     flags = flags | juce::FileBrowserComponent::showsHiddenFiles;
 #endif
+```
 l248
+```
 #if JUCE_LINUX
     flags = flags | juce::FileBrowserComponent::showsHiddenFiles;
 #endif
+```
 
 
 
 # to build
 
+```
 git clone -b linuxtest --recurse-submodules https://github.com/chrisalexdev/mcview
 cd mcview
 ln -s CMake cmake
@@ -142,3 +167,4 @@ cmake --build build -j$(nproc)
 
 cd mcview/build/mcview_artefacts/Release/
 ./mcview 
+```
