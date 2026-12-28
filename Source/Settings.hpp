@@ -199,7 +199,6 @@ public:
       }
       obj["lighting_type"] = s;
     }
-    ConfigDirectory().createDirectory(); // BUG FIX for flathub bc it never creates the file, has no consequences on anything else
     configFile.deleteFile();
     juce::FileOutputStream stream(configFile);
     stream.truncate();
