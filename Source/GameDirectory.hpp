@@ -130,7 +130,8 @@ public:
       float scale = std::min<float>(1, levelNameArea.getWidth() / width);
       g.addTransform(juce::AffineTransform().scaled(scale, 1));
     }
-    levelName.draw(g, juce::Rectangle<float>(0, 0, std::numeric_limits<float>::max() * 0.5f, levelNameArea.getHeight()));
+    //levelName.draw(g, juce::Rectangle<float>(0, 0, std::numeric_limits<float>::max() * 0.5f, levelNameArea.getHeight()));
+    levelName.draw(g, juce::Rectangle<float>(0, 0, 100000.0f, (float)levelNameArea.getHeight())); // the text was hbugged out on linux
     g.restoreState();
 
     auto directoryNameArea = bounds.removeFromTop(lineHeight);
