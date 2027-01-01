@@ -23,6 +23,14 @@ public:
       return French();
     }
     return nullptr;
+#elif JUCE_LINUX
+    auto lang = juce::SystemStats::getUserLanguage().toLowerCase();
+    if (lang.startsWith("ja")) {
+      return Japanese();
+    } else if (lang.startsWith("fr")) {
+      return French();
+    }
+    return nullptr;
 #else
     return nullptr;
 #endif
